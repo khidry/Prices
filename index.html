@@ -78,7 +78,7 @@ h2{font-size:18px;margin:12px 2px 8px}
 <footer id="nav"></footer>
 <script>window.CFG={catalogUrl:"data/catalog.json",pricesUrl:"data/prices.json",logoDir:"logos/",imgDir:"images/",pollSec:30,contact:{whatsapp:""}};</script>
 <script>
-var APP_VERSION="1.4.0";
+var APP_VERSION="1.4.1";
 var $=function(i){return document.getElementById(i)},C=window.CFG;
 var BR={apple:["آبل","🍎"],samsung:["سامسونج"],honor:["هونر"],xiaomi:["شاومي"],oppo:["أوبو"],vivo:["فيفو","V"],realme:["ريلمي"],tecno:["تكنو"],infinix:["إنفينكس"],nokia:["نوكيا"],itel:["آي تل","i"],zte:["ZTE","Z"],lenovo:["لينوفو"],other:["أخرى","📱"]};
 var LB={apple:"png",samsung:"png",honor:"png",xiaomi:"png",infinix:"png",vivo:"png",tecno:"png",nokia:"png",itel:"png",oppo:"svg",realme:"svg",lenovo:"svg",zte:"svg"};
@@ -103,7 +103,7 @@ if(c&&c.rows){setData(c.rows,c.v);render()}
 syncNow()}
 var PVER="";
 function syncNow(manual){jget(C.pricesUrl,1).then(function(pr){if(!manual&&pr.version===PVER&&ITEMS.length)return;
-jget(C.catalogUrl,0).then(function(cat){PVER=pr.version;setData(mergeData(cat,pr),pr.version);render(1);if(manual)toast("تم التحديث ✅")})}).catch(function(){if(manual)toast("لا يوجد اتصال")})}
+jget(C.catalogUrl,1).then(function(cat){PVER=pr.version;setData(mergeData(cat,pr),pr.version);render(1);if(manual)toast("تم التحديث ✅")})}).catch(function(){if(manual)toast("لا يوجد اتصال")})}
 function toast(t){var d=document.createElement("div");d.style.cssText="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:20";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
 setInterval(function(){if(!document.hidden&&navigator.onLine&&!document.querySelector(".md"))syncNow()},(C.pollSec||30)*1000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)syncNow()});
